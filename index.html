@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Kiosk — 制約の内側でつかう学習ハブ</title>
+<meta name="description" content="管理端末でも、Wi-Fiが遅くても、オフラインでも動く。インストール不要・ブラウザ内で完結する学習ツール。" />
+<meta name="theme-color" content="#15171c" />
+<link rel="manifest" href="./manifest.webmanifest" />
+<link rel="icon" href="./icon.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="./icon.svg" />
+<link rel="stylesheet" href="./assets/styles.css" />
+</head>
+<body>
+
+<!-- ステータスレール：このツールの署名要素。なぜ動くかを常に正直に表示する -->
+<div class="rail" id="rail" role="status" aria-live="polite">
+  <div class="rail__inner">
+    <span class="dot" id="netDot" aria-hidden="true"></span>
+    <span class="rail__net" id="netLabel">接続を確認中…</span>
+    <span class="rail__sep">/</span>
+    <span class="rail__cache" id="cacheLabel">保存状況を確認中…</span>
+    <button class="rail__install" id="installBtn" hidden>アプリとして追加</button>
+  </div>
+</div>
+
+<header class="top">
+  <div class="wrap top__inner">
+    <a class="brand" href="#home">
+      <span class="brand__mark">▮▮</span>
+      <span class="brand__name">Kiosk</span>
+    </a>
+    <nav class="nav" aria-label="セクション">
+      <a href="#home" class="nav__link is-active" data-tab="home">ホーム</a>
+      <a href="#python" class="nav__link" data-tab="python">Python</a>
+      <a href="#notes" class="nav__link" data-tab="notes">メモ</a>
+      <a href="#links" class="nav__link" data-tab="links">リンク</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- ホーム -->
+  <section class="panel is-active" id="home" data-panel="home">
+    <p class="eyebrow">制約の内側でつかう</p>
+    <h1 class="hero">見えない制限に、<br>見える道具で応える。</h1>
+    <p class="lead">
+      管理端末は「何が・なぜ制限されるか」が利用者から見えません。このハブはその逆をいきます。
+      <strong>インストール不要</strong>・<strong>ブラウザ内で完結</strong>・一度開けば<strong>オフラインでも動く</strong>。
+      動作のしくみは、すべて明示します。
+    </p>
+
+    <ul class="specbar" aria-label="動作要件">
+      <li><span class="specbar__k">インストール</span><span class="specbar__v">不要</span></li>
+      <li><span class="specbar__k">実行場所</span><span class="specbar__v">端末内ブラウザ</span></li>
+      <li><span class="specbar__k">オフライン</span><span class="specbar__v">対応（保存後）</span></li>
+      <li><span class="specbar__k">外部送信</span><span class="specbar__v">なし</span></li>
+    </ul>
+
+    <h2 class="cat">道具</h2>
+    <div class="grid">
+
+      <article class="card">
+        <p class="card__cat">実行環境</p>
+        <h3 class="card__title">Python プレイグラウンド</h3>
+        <p class="card__job">コードを書いて、すぐ動かす。インストールは要りません。</p>
+        <p class="card__why">
+          <span class="why__label">なぜ制約下で動くか</span>
+          端末にPythonを入れる代わりに、<b>ブラウザの中でPythonを実行</b>します（Pyodide / WebAssembly）。
+          ソフト追加・Linux導入は不要。
+        </p>
+        <p class="card__net card__net--first">初回のみ実行エンジンの取得に通信が必要</p>
+        <a class="btn" href="#python" data-tab="python">ひらく</a>
+      </article>
+
+      <article class="card">
+        <p class="card__cat">記録</p>
+        <h3 class="card__title">オフライン・メモ</h3>
+        <p class="card__job">授業メモや下書きを、通信なしで書いて保存する。</p>
+        <p class="card__why">
+          <span class="why__label">なぜ制約下で動くか</span>
+          入力は<b>この端末の中だけ</b>に保存（外部送信なし）。Wi-Fiが切れても消えません。
+          コピー／テキスト書き出しも可。
+        </p>
+        <p class="card__net card__net--ok">通信不要</p>
+        <a class="btn" href="#notes" data-tab="notes">ひらく</a>
+      </article>
+
+      <article class="card">
+        <p class="card__cat">案内</p>
+        <h3 class="card__title">学習リンク集</h3>
+        <p class="card__job">軽くて管理端末でも開きやすい学習先をまとめる。</p>
+        <p class="card__why">
+          <span class="why__label">なぜ制約下で動くか</span>
+          重いアプリの代わりに、<b>軽量・ブラウザ完結</b>の学習先を中心に並べます。
+          リンクは自分で編集できます。
+        </p>
+        <p class="card__net card__net--ok">一覧はオフライン表示可</p>
+        <a class="btn" href="#links" data-tab="links">ひらく</a>
+      </article>
+
+    </div>
+
+    <p class="note">
+      これは<b>迂回ツールではありません</b>。Firewallやフィルタを破るものではなく、
+      「インストール不可」「Wi-Fi低速・オフライン」という制約を<b>内側から解く</b>ための土台です。
+    </p>
+  </section>
+
+  <!-- Python -->
+  <section class="panel" id="python" data-panel="python" hidden>
+    <p class="eyebrow">実行環境</p>
+    <h2 class="ptitle">Python プレイグラウンド</h2>
+    <p class="lead lead--tight">端末にPythonを入れずに、ブラウザの中で実行します。初回だけエンジンの取得に通信が必要です。</p>
+
+    <div class="py">
+      <div class="py__bar">
+        <button class="btn btn--run" id="runBtn">▶ 実行 <kbd>Ctrl</kbd>+<kbd>Enter</kbd></button>
+        <button class="btn btn--ghost" id="clearOutBtn">出力を消す</button>
+        <select class="py__ex" id="exampleSel" aria-label="サンプル">
+          <option value="">サンプルを挿入…</option>
+          <option value="hello">あいさつ</option>
+          <option value="loop">繰り返しと合計</option>
+          <option value="func">関数とテスト</option>
+        </select>
+        <span class="py__status" id="pyStatus">未起動</span>
+      </div>
+      <textarea id="code" class="py__code" spellcheck="false" aria-label="Pythonコード">name = "ふな"
+for i in range(1, 4):
+    print(i, "回目のこんにちは、", name, "さん")
+</textarea>
+      <pre class="py__out" id="output" aria-live="polite">▶ 実行を押すと、ここに結果が出ます。</pre>
+    </div>
+  </section>
+
+  <!-- メモ -->
+  <section class="panel" id="notes" data-panel="notes" hidden>
+    <p class="eyebrow">記録</p>
+    <h2 class="ptitle">オフライン・メモ</h2>
+    <p class="lead lead--tight">入力はこの端末の中だけに自動保存されます。通信は不要です。</p>
+
+    <div class="notes__bar">
+      <button class="btn btn--ghost" id="previewBtn">プレビュー表示</button>
+      <button class="btn btn--ghost" id="copyBtn">コピー</button>
+      <button class="btn btn--ghost" id="downloadBtn">.txt で保存</button>
+      <button class="btn btn--ghost btn--danger" id="clearNotesBtn">全消去</button>
+      <span class="notes__meta" id="notesMeta">0 文字</span>
+      <span class="notes__saved" id="savedTag" hidden>保存済み</span>
+    </div>
+    <textarea id="notes-area" class="notes__area" spellcheck="false"
+      placeholder="# きょうの授業&#10;- 要点を書く&#10;- **太字** や `コード` も使えます"></textarea>
+    <div class="notes__preview" id="preview" hidden></div>
+  </section>
+
+  <!-- リンク -->
+  <section class="panel" id="links" data-panel="links" hidden>
+    <p class="eyebrow">案内</p>
+    <h2 class="ptitle">学習リンク集</h2>
+    <p class="lead lead--tight">軽量でブラウザ完結のものを中心に。<code>assets/app.js</code> の <code>LINKS</code> を編集すれば自由に差し替えられます。</p>
+    <div class="links" id="linksList"></div>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap foot__inner">
+    <span>Kiosk · GitHub Pages 配信用の静的サイト</span>
+    <span class="foot__pulse" id="footPulse">—</span>
+  </div>
+</footer>
+
+<script src="./assets/app.js"></script>
+</body>
+</html>

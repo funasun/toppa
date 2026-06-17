@@ -1,0 +1,14 @@
+{
+  "name": "Kiosk — 制約の内側でつかう学習ハブ",
+  "short_name": "Kiosk",
+  "description": "管理端末・低速Wi-Fi・オフラインでも動く、インストール不要の学習ツール。",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f5f6f8",
+  "theme_color": "#15171c",
+  "lang": "ja",
+  "icons": [
+    { "src": "./icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}
